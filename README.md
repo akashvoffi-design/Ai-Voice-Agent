@@ -1,200 +1,220 @@
-# AI Voice Agent - BUJII
+<div align="center">
 
-A highly capable AI voice assistant built using LiveKit Agents and Google's Realtime API. This intelligent assistant provides real-time voice interactions with a natural, confident tone and is designed to deliver accurate, efficient, and practical responses.
+<!-- Banner / Hero -->
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=BUJII&fontSize=90&fontColor=ffffff&fontAlignY=50&desc=AI%20Voice%20Agent&descAlignY=70&descSize=22&animation=fadeIn" width="100%"/>
 
-## 🌟 Features
+<br/>
 
-- **Real-time Voice Interaction**: Powered by LiveKit's real-time communication infrastructure
-- **Google Realtime Model Integration**: Leverages Google's advanced AI for natural language understanding
-- **Advanced Noise Cancellation**: Implements BVC (Background Voice Cancellation) for clear audio
-- **Intelligent Response System**: Adapts to user communication style and provides concise, practical answers
-- **SIP Support**: Built-in telephony support with specialized noise cancellation for phone calls
-- **Personalized Experience**: Customized to greet and address the user by name (Akash)
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![LiveKit](https://img.shields.io/badge/LiveKit-Agents_v1.3-00D4AA?style=for-the-badge&logo=webrtc&logoColor=white)](https://livekit.io)
+[![Google AI](https://img.shields.io/badge/Google-Realtime_API-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://cloud.google.com)
+[![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)](https://github.com)
+[![License](https://img.shields.io/badge/License-Private-red?style=for-the-badge)](LICENSE)
 
-## 📋 Prerequisites
+<br/>
 
-Before running this project, ensure you have:
+> **BUJII** is a real-time AI voice assistant — calm, confident, and built to understand you.  
+> Powered by LiveKit Agents + Google Realtime API for ultra-low latency voice conversations.
 
-- **Python 3.8+** installed
-- A **LiveKit account** and project credentials
-- **Google Cloud API** credentials
-- Basic understanding of async Python programming
+<br/>
 
-## 🚀 Installation
+---
 
-### 1. Clone the Repository
+</div>
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🎙️ **Real-time Voice** | Sub-second voice interaction via LiveKit's WebRTC infrastructure |
+| 🧠 **Google Realtime AI** | Natural, context-aware conversations using Google's advanced model |
+| 🔇 **Noise Cancellation** | BVC (Background Voice Cancellation) for crystal-clear audio |
+| 📞 **SIP / Telephony** | Built-in support for phone call integration with BVCTelephony |
+| 🎭 **Adaptive Personality** | Matches your communication style — concise or detailed, on demand |
+| 👤 **Personalized Greet** | Custom greeting experience tailored to the user |
+
+---
+
+## 🏗️ Project Structure
+
+```
+📦 ai-voice-agent/
+│
+├── 🤖 agent.py           # Core LiveKit agent server
+├── 💬 prompt.py          # Personality & response instructions
+├── 📄 requirement.txt    # Dependencies
+├── 🔒 .env               # Secrets (never committed)
+├── 📁 bujii/             # Additional modules
+└── 📖 README.md          # You're here!
+```
+
+---
+
+## 🚀 Quick Start
+
+### 1️⃣ Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/your-username/ai-voice-agent.git
 cd "ai voice agent"
 ```
 
-### 2. Create Virtual Environment
+### 2️⃣ Set Up Virtual Environment
 
 ```bash
+# Create virtual environment
 python -m venv venv
-```
 
-### 3. Activate Virtual Environment
-
-**Windows:**
-```bash
+# Activate — Windows
 venv\Scripts\activate
-```
 
-**macOS/Linux:**
-```bash
+# Activate — macOS/Linux
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 3️⃣ Install Dependencies
 
 ```bash
 pip install -r requirement.txt
 ```
 
-## ⚙️ Configuration
+### 4️⃣ Configure Environment
 
-### Environment Variables
-
-Create a `.env` file in the project root directory with the following variables:
+Create a `.env` file in the project root:
 
 ```env
-# LiveKit Configuration
+# ─── LiveKit ──────────────────────────────
 LIVEKIT_URL=<your-livekit-url>
 LIVEKIT_API_KEY=<your-api-key>
 LIVEKIT_API_SECRET=<your-api-secret>
 
-# Google Cloud Configuration
-GOOGLE_APPLICATION_CREDENTIALS=<path-to-your-credentials-file>
-# or
+# ─── Google Cloud ─────────────────────────
+GOOGLE_APPLICATION_CREDENTIALS=<path-to-credentials.json>
+# OR
 GOOGLE_API_KEY=<your-google-api-key>
 ```
 
-**Note**: Ensure you never commit your `.env` file to version control. It's already included in `.gitignore`.
+> ⚠️ **Important:** Never commit your `.env` file. It is already listed in `.gitignore`.
 
-## 🎯 Usage
-
-### Running the Agent
-
-To start the AI voice agent server:
+### 5️⃣ Launch BUJII
 
 ```bash
 python agent.py
 ```
 
-The agent will:
+BUJII will:
 1. Initialize the LiveKit Agent Server
 2. Connect to your LiveKit room
-3. Start listening for voice interactions
-4. Greet the user upon connection
-
-### Testing the Agent
-
-1. Connect to your LiveKit room using the LiveKit client
-2. Speak naturally to interact with BUJII
-3. The agent will respond with voice in real-time
-
-## 🏗️ Project Structure
-
-```
-ai voice agent/
-│
-├── agent.py              # Main agent server implementation
-├── prompt.py             # Agent instructions and response templates
-├── requirement.txt       # Project dependencies
-├── .env                  # Environment variables (not in version control)
-├── README.md            # Project documentation
-├── venv/                # Virtual environment
-└── bujii/               # Additional resources/modules
-```
-
-## 🛠️ Key Components
-
-### Agent Instructions (prompt.py)
-
-The agent is configured with two main instruction sets:
-
-- **AGENT_INSTRUCTION**: Defines the core behavior and personality of BUJII
-- **AGENT_RESPONSE**: Structures how responses should be formatted and delivered
-
-### Voice Configuration
-
-- **Voice Model**: "Puck" (Google Realtime)
-- **Temperature**: 0.8 (balanced creativity and consistency)
-- **Noise Cancellation**: BVC for standard calls, BVCTelephony for SIP calls
-
-## 📦 Dependencies
-
-- `livekit-agents[silero,turn-detector]~=1.3` - Core LiveKit agents framework
-- `livekit-agents[google]~=1.3` - Google AI integration
-- `livekit-plugins-noise-cancellation~=0.2` - Noise cancellation plugin
-- `python-dotenv` - Environment variable management
-
-## 🎨 Agent Personality
-
-BUJII is designed to be:
-
-- **Calm and Confident**: Natural tone without being robotic or overly polite
-- **Efficient**: Concise answers with expansion on demand
-- **Intelligent**: Understands context and user intent
-- **Adaptive**: Matches tone and depth to user's communication style
-- **Practical**: Focuses on usefulness over verbosity
-
-## 🔧 Customization
-
-### Changing Voice
-
-Edit `agent.py` line 23 to use a different voice:
-
-```python
-voice="Puck",  # Options: Puck, Charon, Kore, Fenrir, Aoede
-```
-
-### Adjusting Temperature
-
-Modify the temperature parameter (0.0-1.0) for different response styles:
-
-```python
-temperature=0.8,  # Higher = more creative, Lower = more focused
-```
-
-### Modifying Instructions
-
-Update `prompt.py` to change the agent's behavior, tone, or response format.
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Connection Errors**
-   - Verify your `.env` file contains correct LiveKit credentials
-   - Check network connectivity
-
-2. **Audio Not Working**
-   - Ensure microphone permissions are granted
-   - Check audio input/output device settings
-
-3. **Import Errors**
-   - Confirm all dependencies are installed: `pip install -r requirement.txt`
-   - Make sure virtual environment is activated
-
-## 📝 License
-
-This project is private and proprietary.
-
-## 👤 Author
-
-**Akash**
-
-## 🤝 Contributing
-
-This is a personal project. If you have suggestions or find issues, please reach out directly.
-
-## 📞 Support
-
-For issues or questions, please contact the project maintainer.
+3. Begin listening for voice
+4. Greet you upon connection 🎤
 
 ---
 
+## 🛠️ Key Components
+
+### `agent.py` — Voice Configuration
+
+```python
+# Voice options: Puck | Charon | Kore | Fenrir | Aoede
+voice="Puck"
+
+# 0.0 = focused/deterministic | 1.0 = creative/expressive
+temperature=0.8
+```
+
+### `prompt.py` — Personality Engine
+
+| Constant | Role |
+|---|---|
+| `AGENT_INSTRUCTION` | Core behavior, tone, and personality of BUJII |
+| `AGENT_RESPONSE` | Response formatting and delivery structure |
+
+---
+
+## 🎭 BUJII's Personality
+
+BUJII is engineered to feel less like a bot and more like a capable assistant:
+
+- 🧘 **Calm & Confident** — Natural speech, never robotic
+- ⚡ **Efficient** — Concise by default, expands on request
+- 🎯 **Contextual** — Understands intent, not just keywords
+- 🔄 **Adaptive** — Matches your energy and depth
+- 🛠️ **Practical** — Usefulness over wordiness
+
+---
+
+## 📦 Dependencies
+
+```txt
+livekit-agents[silero,turn-detector]~=1.3   # Core agent framework
+livekit-agents[google]~=1.3                  # Google AI integration
+livekit-plugins-noise-cancellation~=0.2      # BVC noise cancellation
+python-dotenv                                 # .env loader
+```
+
+---
+
+## 🐛 Troubleshooting
+
+<details>
+<summary><b>🔴 Connection Errors</b></summary>
+
+- Verify your `.env` file has correct LiveKit credentials
+- Check your internet / firewall settings
+- Confirm your LiveKit project is active and the room exists
+
+</details>
+
+<details>
+<summary><b>🔴 Audio Not Working</b></summary>
+
+- Grant microphone permissions to your browser/OS
+- Check your default audio input/output devices
+- Try a different browser if using LiveKit's web client
+
+</details>
+
+<details>
+<summary><b>🔴 Import Errors</b></summary>
+
+- Make sure the virtual environment is **activated**
+- Re-run: `pip install -r requirement.txt`
+- Confirm your Python version: `python --version` (3.8+ required)
+
+</details>
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Multi-language voice support
+- [ ] Memory across sessions
+- [ ] Custom wake word detection
+- [ ] Dashboard UI for conversation history
+- [ ] Tool integrations (calendar, search, weather)
+
+---
+
+## 👤 Author
+
+<div align="center">
+
+**Built by Akash**  
+B.Tech AI & Data Science | Mahendra Engineering College  
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-profile)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,100:302b63&height=100&section=footer" width="100%"/>
+
 **Built with ❤️ using LiveKit and Google AI**
+
+*"The best interface is your voice."*
+
+</div>
